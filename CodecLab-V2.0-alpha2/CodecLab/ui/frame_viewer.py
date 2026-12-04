@@ -1,0 +1,64 @@
+from PySide6.QtCore import Qt,QRectF,QPointF,Signal
+from PySide6.QtGui import QPainter,QColor,QPen,QPixmap
+from PySide6.QtWidgets import QWidget
+from core.block_statistics import hit
+
+class FrameViewer(QWidget):
+    selected=Signal(object)
+    def __init__(self):
+        super().__init__(); self.setMinimumSize(320,200); self.pix=None; self.rows=[]; self.mode='CU'; self.opacity=.4; self.zoom=1.; self.pan=QPointF(); self.drag=None; self.crop=(0,0); self.selection=None; self.labels=False
+    def clear(self):
+        self.pix=None; self.rows=[]; self.selection=None; self.selected.emit(None); self.update()
+    def set_frame(self,pix,rows,crop):
+        self.pix=pix; self.rows=rows; self.crop=crop; self.selection=None; self.selected.emit(None); self.update()
+    def reset(self): self.zoom=1.; self.pan=QPointF(); self.update()
+    def scale(self):
+        return min(self.width()/self.pix.width(),self.height()/self.pix.height())*self.zoom if self.pix and not self.pix.isNull() else 1.
+    def origin(self):
+        s=self.scale(); return QPointF((self.width()-self.pix.width()*s)/2,(self.height()-self.pix.height()*s)/2)+self.pan
+    def paintEvent(self,event):
+        p=QPainter(self); p.fillRect(self.rect(),QColor('#101620')); self.draw(p)
+    def draw(self,p,native=False):
+        if not self.pix or self.pix.isNull():
+            p.setPen(QColor('#aab8ca')); p.drawText(self.rect(),Qt.AlignmentFlag.AlignCenter,'No frame loaded'); return
+        p.save()
+        if not native:
+            p.translate(self.origin()); p.scale(self.scale(),self.scale())
+        p.setClipRect(QRectF(0,0,self.pix.width(),self.pix.height())); p.drawPixmap(0,0,self.pix)
+        p.translate(-self.crop[0],-self.crop[1]); pen=QPen(QColor('#78f0b4')); pen.setCosmetic(True); p.setPen(pen)
+        seen=set()
+        if self.mode!='None':
+            for r in self.rows:
+                if self.mode=='CTU':
+                    if r['ctu'] in seen: continue
+                    seen.add(r['ctu']); rect=QRectF(r['ctu_x'],r['ctu_y'],r['ctu_w'],r['ctu_h']); label=str(r['ctu'])
+                else:
+                    rect=QRectF(r['x'],r['y'],r['w'],r['h']); label=f"{r['w']}x{r['h']}"
+                    color=None
+                    if self.mode=='QP':
+                        color=QColor.fromHsvF((1-max(0,min(1,(r['qp']+12)/63)))*.66, .9, .95); label=str(r['qp'])
+                    elif self.mode=='Pred':
+                        label='SKIP' if r['skip'] else r['prediction']; color=QColor({'SKIP':'#eab308','INTRA':'#ef4444','INTER':'#3b82f6'}[label])
+                    elif self.mode=='Skip':
+                        label=str(r['skip']); color=QColor('#eab308' if r['skip'] else '#334155')
+                    if color: color.setAlphaF(self.opacity); p.fillRect(rect,color)
+                p.drawRect(rect)
+                if self.labels and rect.width()>=16:
+                    p.save(); p.setPen(QColor('white')); font=p.font(); font.setPixelSize(8); p.setFont(font); p.drawText(rect,Qt.AlignmentFlag.AlignCenter,label); p.restore()
+        if self.selection:
+            r=self.selection; pen=QPen(QColor('#ffffff'),2); pen.setCosmetic(True); p.setPen(pen); p.drawRect(QRectF(r['x'],r['y'],r['w'],r['h']))
+        p.restore()
+    def wheelEvent(self,e):
+        if not self.pix: return
+        pt=e.position(); old=self.scale(); local=(pt-self.origin())/old; self.zoom=max(.25,min(16,self.zoom*1.2**(e.angleDelta().y()/120))); self.pan+=pt-self.origin()-local*self.scale(); self.update(); e.accept()
+    def mousePressEvent(self,e):
+        if not self.pix:return
+        if e.button() in (Qt.MouseButton.RightButton,Qt.MouseButton.MiddleButton): self.drag=e.position(); return
+        if e.button()==Qt.MouseButton.LeftButton:
+            pt=(e.position()-self.origin())/self.scale(); self.selection=hit(self.rows,pt.x()+self.crop[0],pt.y()+self.crop[1]) if 0<=pt.x()<self.pix.width() and 0<=pt.y()<self.pix.height() else None; self.selected.emit(self.selection); self.update()
+    def mouseMoveEvent(self,e):
+        if self.drag is not None: self.pan+=e.position()-self.drag; self.drag=e.position(); self.update()
+    def mouseReleaseEvent(self,e): self.drag=None
+    def export(self,path):
+        if not self.pix:return False
+        out=QPixmap(self.pix.size()); out.fill(QColor('black')); p=QPainter(out); self.draw(p,True); p.end(); return out.save(path,'PNG')

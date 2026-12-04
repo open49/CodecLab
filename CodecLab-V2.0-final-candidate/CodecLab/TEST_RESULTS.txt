@@ -1,0 +1,32 @@
+test_children (test_beta.BetaTest.test_children) ... ok
+test_invalid (test_beta.BetaTest.test_invalid) ... ok
+test_patch (test_beta.BetaTest.test_patch) ... ok
+test_protocol (test_beta.BetaTest.test_protocol) ... ok
+test_streams (test_engine.BackendTest.test_streams) ... ok
+test_planes (test_final.FinalTests.test_planes) ... ok
+test_session (test_final.FinalTests.test_session) ... ok
+test_stats (test_final.FinalTests.test_stats) ... ok
+test_duplicate (test_hm.TraceTest.test_duplicate) ... ok
+test_empty (test_hm.TraceTest.test_empty) ... ok
+test_record (test_hm.TraceTest.test_record) ... ok
+test_crop (test_overlay.OverlayTest.test_crop) ... ok
+test_hit (test_overlay.OverlayTest.test_hit) ... ok
+test_native_values (test_rc2.RC2Tests.test_native_values) ... ok
+test_real (test_rc2.RC2Tests.test_real) ... ok
+test_tile_scan (test_rc2.RC2Tests.test_tile_scan) ... ok
+test_angles (test_rc2b.RC2bTests.test_angles) ... ok
+test_cache (test_rc2b.RC2bTests.test_cache) ... ok
+test_markers (test_rc2b.RC2bTests.test_markers) ... ok
+test_patch (test_rc2b.RC2bTests.test_patch) ... ok
+test_real_concat (test_rc2b.RC2bTests.test_real_concat) ... ok
+test_bad_chroma (test_stable.StableTests.test_bad_chroma) ... ok
+test_chroma (test_stable.StableTests.test_chroma) ... ok
+test_index (test_stable.StableTests.test_index) ... ok
+test_patch (test_stable.StableTests.test_patch) ... ok
+test_protocol (test_stable.StableTests.test_protocol) ... ok
+test_settings (test_stable.StableTests.test_settings) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 3.228s
+
+OK
