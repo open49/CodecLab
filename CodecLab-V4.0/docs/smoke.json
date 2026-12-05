@@ -1,0 +1,11 @@
+{
+  "title": "CodecLab 4.0 | Unified Multi-codec Analyzer",
+  "knowledge": true,
+  "tools": {
+    "ffmpeg": "ffmpeg version 2025-10-27-git-68152978b5-full_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+    "ffprobe": "ffprobe version 2025-10-27-git-68152978b5-full_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers",
+    "TAppDecoder": true,
+    "CodecLabAv1": true
+  },
+  "av": "19.0.2"
+}

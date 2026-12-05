@@ -1,0 +1,12 @@
+Runtime components used by this local CodecLab build
+FFmpeg CLI and FFprobe: static Gyan build 2025-10-27-git-68152978b5.
+See FFmpeg-Gyan-Build.txt for configuration, component information and URL.
+FFmpeg sources as identified by the upstream builder:
+https://github.com/FFmpeg/FFmpeg/commit/68152978b5
+https://www.gyan.dev/ffmpeg/builds/
+Patched HM-16.18 source in decoder_sources/HM-16.18 and scripts in hm.
+libaom v3.13.1 source in decoder_sources and adapter in av1/inspect.c.
+Original libaom commit d772e334cc724105040382a977ebb10dfd393293.
+PyAV 19.0.2, NumPy 2.5.2, Qt for Python 6.12.0 and PyInstaller 6.22.3
+are obtained as pinned Python packages. See package metadata for source
+locations and component notices.

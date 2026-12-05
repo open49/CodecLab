@@ -1,0 +1,41 @@
+test_children (test_beta.BetaTest.test_children) ... ok
+test_invalid (test_beta.BetaTest.test_invalid) ... ok
+test_patch (test_beta.BetaTest.test_patch) ... ok
+test_protocol (test_beta.BetaTest.test_protocol) ... ok
+test_cpp_fixture (test_cabac.CabacTests.test_cpp_fixture) ... ok
+test_csv (test_cabac.CabacTests.test_csv) ... ok
+test_display_reorder (test_cabac.CabacTests.test_display_reorder) ... ok
+test_invalid (test_cabac.CabacTests.test_invalid) ... ok
+test_old_decoder (test_cabac.CabacTests.test_old_decoder) ... ok
+test_patch_backup (test_cabac.CabacTests.test_patch_backup) ... ok
+test_totals_and_reset (test_cabac.CabacTests.test_totals_and_reset) ... ok
+test_streams (test_engine.BackendTest.test_streams) ... ok
+test_planes (test_final.FinalTests.test_planes) ... ok
+test_session (test_final.FinalTests.test_session) ... ok
+test_stats (test_final.FinalTests.test_stats) ... ok
+test_duplicate (test_hm.TraceTest.test_duplicate) ... ok
+test_empty (test_hm.TraceTest.test_empty) ... ok
+test_record (test_hm.TraceTest.test_record) ... ok
+test_crop (test_overlay.OverlayTest.test_crop) ... ok
+test_hit (test_overlay.OverlayTest.test_hit) ... ok
+test_native_values (test_rc2.RC2Tests.test_native_values) ... ok
+test_real (test_rc2.RC2Tests.test_real) ... ok
+test_tile_scan (test_rc2.RC2Tests.test_tile_scan) ... ok
+test_angles (test_rc2b.RC2bTests.test_angles) ... ok
+test_cache (test_rc2b.RC2bTests.test_cache) ... ok
+test_markers (test_rc2b.RC2bTests.test_markers) ... ok
+test_patch (test_rc2b.RC2bTests.test_patch) ... ok
+test_real_concat (test_rc2b.RC2bTests.test_real_concat) ... ok
+test_bad_chroma (test_stable.StableTests.test_bad_chroma) ... ok
+test_chroma (test_stable.StableTests.test_chroma) ... ok
+test_index (test_stable.StableTests.test_index) ... ok
+test_patch (test_stable.StableTests.test_patch) ... ok
+test_protocol (test_stable.StableTests.test_protocol) ... ok
+test_settings (test_stable.StableTests.test_settings) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 3.968s
+
+OK
+
+C++ fixture: compiled with g++ for STATS=0 and STATS=1. Actual HM build not tested (DNS failure). PySide6 unavailable; Windows GUI/EXE not tested.

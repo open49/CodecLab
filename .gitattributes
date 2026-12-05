@@ -24,4 +24,6 @@ CodecLab-V2.0-final-RC2-preview/CodecLab/tools/ffplay.exe filter=lfs diff=lfs me
 CodecLab-V2.0-final-RC2b/CodecLab/build/CodecLab/CodecLab.pkg filter=lfs diff=lfs merge=lfs -text
 CodecLab-V2.0-final-RC2b/CodecLab/tools/ffmpeg.exe filter=lfs diff=lfs merge=lfs -text
 CodecLab-V2.0-final-candidate/CodecLab/tools/ffprobe.exe filter=lfs diff=lfs merge=lfs -text
+CodecLab-V4.0/tools/ffmpeg.exe filter=lfs diff=lfs merge=lfs -text
+CodecLab-V4.0/tools/ffprobe.exe filter=lfs diff=lfs merge=lfs -text
 CodecLab-V2.0-final-RC2-preview/CodecLab/dist/CodecLab.exe filter=lfs diff=lfs merge=lfs -text

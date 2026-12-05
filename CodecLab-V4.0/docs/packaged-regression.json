@@ -1,0 +1,26 @@
+[
+  {
+    "path": "avc.mp4",
+    "status": "PASS",
+    "failures": [],
+    "warnings": []
+  },
+  {
+    "path": "hevc.265",
+    "status": "PASS",
+    "failures": [],
+    "warnings": []
+  },
+  {
+    "path": "vp9.ivf",
+    "status": "PASS",
+    "failures": [],
+    "warnings": []
+  },
+  {
+    "path": "av1.ivf",
+    "status": "PASS",
+    "failures": [],
+    "warnings": []
+  }
+]
